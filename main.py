@@ -10,8 +10,6 @@ word_list_content = (word_list.read()).split()
 WORD_LENGTH = 5
 repeat_check = True
 
-print("Disclaimer: there's a known issue with words containing repeating letters — still working on fixing it, but the algo should work for about 80–90% of games.")
-
 def get_key_by_value(my_dict, target_value):
     return next((k for k, v in my_dict.items() if v == target_value), None)
 
@@ -68,14 +66,11 @@ def third_filter(filterTWO):
    #    file.write(" ".join(third_filter))
    word_list_content = third_filter
    repeat_check = False
-   repeat_user_input()
 
-def wait_user_input():
-   global first_random_word
+def apply_feedback(user_input):
    excluded_letters.clear()
    correct_letters.clear()
    misplaced_letters.clear()
-   user_input = input("Write the colors:")
    user_input_arr = user_input.split(' ')
    for i in range(WORD_LENGTH):
       user_i = user_input_arr[i].strip()
@@ -91,6 +86,10 @@ def wait_user_input():
    else:
       first_filter()
 
+def wait_user_input():
+   apply_feedback(input("Write the colors:"))
+   repeat_user_input()
+
 def repeat_user_input():
    global first_random_word
    print(word_list_content, "heyyyy")
@@ -105,4 +104,6 @@ def first_random_try():
    print("\nPut this in wordle:",first_random_word)
    wait_user_input()
 
-first_random_try()
+if __name__ == "__main__":
+   print("Warning: guesses with repeated letters can remove the correct answer from the list.")
+   first_random_try()
